@@ -19,6 +19,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost]
+    [AllowAnonymous]
     public async Task<IActionResult> RegisterUser(UserRegistrationDto userRegistrationDto)
     {
         IdentityResult result = await serviceManager.AuthService.RegisterUserAsync(userRegistrationDto);

@@ -77,7 +77,7 @@ public class AuthService : IAuthService
                                     issuer: jwtSettings.Issuer,
                                     audience: jwtSettings.Audience,
                                     claims: claims,
-                                    expires: DateTime.Now.AddMinutes(Convert.ToDouble(jwtSettings.Expires)),
+                                    expires: DateTime.UtcNow.AddMinutes(jwtSettings.Expires),
                                     signingCredentials: signing);
 
         return token;
@@ -159,7 +159,7 @@ public class AuthService : IAuthService
         if (user!.RefreshToken != token.RefreshToken)
             throw new TokenValidationException("Refreshtoken do not match");
 
-        if (user.RefreshTokenExpireTime <= DateTime.Now)
+        if (user.RefreshTokenExpireTime <= DateTime.UtcNow)
             throw new TokenValidationException("Refreshtoken has expired");
 
         this.user = user;

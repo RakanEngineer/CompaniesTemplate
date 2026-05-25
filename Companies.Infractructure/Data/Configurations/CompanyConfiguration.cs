@@ -8,9 +8,6 @@ public class CompanyConfiguration : IEntityTypeConfiguration<Company>
 {
     public void Configure(EntityTypeBuilder<Company> builder)
     {
-        //Microsoft.EntityFrameworkCore.Relational
-        builder.ToTable("Company");
-
         builder.HasKey(c => c.Id);
 
         builder.Property(c => c.Name)

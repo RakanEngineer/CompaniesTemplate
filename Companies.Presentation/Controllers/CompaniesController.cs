@@ -1,5 +1,6 @@
 ﻿using Companis.Shared.DTOs.CompanyDtos;
 using Companis.Shared.Request;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using Service.Contracts;
@@ -24,7 +25,7 @@ namespace Companies.Presentation.Controllers
         {
             var pagedResult = await serviceManager.CompanyService.GetCompaniesAsync(requestParams);
 
-            Response.Headers.Append(new("X-Pagination", JsonSerializer.Serialize(pagedResult.metaData)));
+            Response.Headers["X-Pagination"] = JsonSerializer.Serialize(pagedResult.metaData);
 
             return Ok(pagedResult.companyDtos);
         }
@@ -34,6 +35,7 @@ namespace Companies.Presentation.Controllers
                 Ok(await serviceManager.CompanyService.GetCompanyAsync(id, includeEmployees));
 
         [HttpPost]
+        [Authorize(Policy = "CanEdit")]
         public async Task<ActionResult<CompanyDto>> PostCompany(CompanyCreateDto dto)
         {
             var createdDto = await serviceManager.CompanyService.CreateCompanyAsync(dto);
@@ -42,6 +44,7 @@ namespace Companies.Presentation.Controllers
         }
 
         [HttpPut("{id:guid}")]
+        [Authorize(Policy = "CanEdit")]
         public async Task<IActionResult> PutCompany(Guid id, CompanyUpdateDto dto)
         {
             await serviceManager.CompanyService.UpdateCompanyAsync(id, dto);
@@ -50,6 +53,7 @@ namespace Companies.Presentation.Controllers
         }
 
         [HttpDelete("{id:guid}")]
+        [Authorize(Policy = "CanEdit")]
         public async Task<IActionResult> DeleteCompany(Guid id)
         {
             await serviceManager.CompanyService.DeleteCompanyAsync(id);

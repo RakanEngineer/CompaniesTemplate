@@ -1,5 +1,6 @@
 using Companies.API.Extensions;
 using Companies.API.Services;
+using Microsoft.AspNetCore.DataProtection;
 
 //Add this too secret json (right click on Companies API => Manage user secrets => paste)
 //Important to have secretkey inside same key "JwtSettings" as used in appsettings.json for get both sections!!!!
@@ -18,10 +19,19 @@ namespace Companies.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            builder.Logging.ClearProviders();
+            builder.Logging.AddConsole();
+            builder.Logging.AddDebug();
+
+            builder.Services.AddDataProtection()
+                .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "DataProtection-Keys")))
+                .SetApplicationName("CompaniesAPI");
+
             builder.Services.ConfigureSql(builder.Configuration);
             builder.Services.ConfigureControllers();
 
-            builder.Services.AddOpenApi();
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
 
             builder.Services.AddRepositories();
             builder.Services.AddServiceLayer();
@@ -42,8 +52,19 @@ namespace Companies.API
 
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
+                app.UseSwagger(options =>
+                {
+                    options.RouteTemplate = "openapi/{documentName}.json";
+                });
+                app.UseSwaggerUI(options =>
+                {
+                    options.SwaggerEndpoint("/openapi/v1.json", "Companies API v1");
+                    options.RoutePrefix = "swagger";
+                });
             }
+
+            app.MapGet("/", () => Results.Redirect("/swagger"))
+               .ExcludeFromDescription();
 
             app.UseHttpsRedirection();
             app.UseCors();

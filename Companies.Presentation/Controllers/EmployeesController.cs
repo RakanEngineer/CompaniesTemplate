@@ -1,4 +1,5 @@
 ﻿using Companis.Shared.DTOs.EmployeeDtos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Service.Contracts;
 
@@ -6,6 +7,7 @@ namespace Companies.Presentation.Controllers
 {
     [Route("api/companies/{companyId:guid}/employees")]
     [ApiController]
+    [Authorize(Policy = "EmployeePolicy")]
     public class EmployeesController : ControllerBase
     {
         private readonly IServiceManager serviceManager;

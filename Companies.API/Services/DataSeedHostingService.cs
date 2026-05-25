@@ -28,8 +28,13 @@ public class DataSeedHostingService : IHostedService
         var env = scope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
         if (!env.IsDevelopment()) return;
 
+        if (!configuration.GetValue("SeedData:Enabled", true))
+        {
+            logger.LogInformation("Data seed is disabled.");
+            return;
+        }
+
         var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-        if (await context.Companies.AnyAsync(cancellationToken)) return;
 
         userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
         roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
@@ -40,7 +45,11 @@ public class DataSeedHostingService : IHostedService
 
         try
         {
+            await context.Database.MigrateAsync(cancellationToken);
             await CreateRolesAsync(new[] { AdminRole, EmployeeRole });
+
+            if (await context.Companies.AnyAsync(cancellationToken)) return;
+
             IEnumerable<Company> companies = GenerateCompanies(10);
             await context.Companies.AddRangeAsync(companies, cancellationToken);
             await GenerateEmployees(30, companies.ToList());
@@ -49,8 +58,7 @@ public class DataSeedHostingService : IHostedService
         }
         catch (Exception ex)
         {
-            logger.LogError($"Data seed fail with error: {ex.Message}");
-            throw;
+            logger.LogError(ex, "Data seed failed. The API will continue to start, but database-backed endpoints may fail until the database is available.");
         }
     }
 
@@ -70,9 +78,9 @@ public class DataSeedHostingService : IHostedService
     {
         var faker = new Faker<Company>("sv").Rules((f, c) =>
         {
-            c.Name = f.Company.CompanyName();
-            c.Address = $"{f.Address.StreetAddress()}, {f.Address.City()}";
-            c.Country = f.Address.Country();
+            c.Name = Truncate(f.Company.CompanyName(), 60);
+            c.Address = Truncate($"{f.Address.StreetAddress()}, {f.Address.City()}", 60);
+            c.Country = Truncate(f.Address.Country(), 30);
         });
 
         return faker.Generate(numberOfCompanies);
@@ -86,7 +94,7 @@ public class DataSeedHostingService : IHostedService
 
         var faker = new Faker<ApplicationUser>("sv").Rules((f, e) =>
         {
-            e.Name = f.Person.FullName;
+            e.Name = Truncate(f.Person.FullName, 30);
             e.Age = f.Random.Int(min: 18, max: 70);
             e.Position = positions[f.Random.Int(0, positions.Length - 1)];
             e.Email = f.Person.Email;
@@ -105,6 +113,9 @@ public class DataSeedHostingService : IHostedService
             else await userManager.AddToRoleAsync(user, EmployeeRole);
         }
     }
+
+    private static string Truncate(string value, int maxLength) =>
+        value.Length <= maxLength ? value : value[..maxLength];
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 

@@ -48,7 +48,19 @@ public static class ServiceExtensions
     public static void ConfigureSql(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(configuration.GetConnectionString("ApplicationDbContext") ?? throw new InvalidOperationException("Connection string 'ApplicationDbContext' not found.")));
+        {
+            var connectionString = configuration.GetConnectionString("ApplicationDbContext")
+                ?? throw new InvalidOperationException("Connection string 'ApplicationDbContext' not found.");
+
+            options.UseSqlServer(connectionString, sqlOptions =>
+            {
+                sqlOptions.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName);
+                sqlOptions.EnableRetryOnFailure(
+                    maxRetryCount: 5,
+                    maxRetryDelay: TimeSpan.FromSeconds(10),
+                    errorNumbersToAdd: null);
+            });
+        });
     }
 
     public static void AddRepositories(this IServiceCollection services)

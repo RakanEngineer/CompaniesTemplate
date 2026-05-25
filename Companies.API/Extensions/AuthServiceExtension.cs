@@ -26,7 +26,9 @@ public static class AuthServiceExtension
         services.AddOptions<JwtSettings>()
                         .Bind(configuration.GetSection(JwtSettings.Section))
                         .Validate(config => !string.IsNullOrWhiteSpace(config.SecretKey), "SecretKey is required")
-                        .ValidateDataAnnotations();
+                        .Validate(config => config.SecretKey?.Length >= 32, "SecretKey must be at least 32 characters")
+                        .ValidateDataAnnotations()
+                        .ValidateOnStart();
 
         services.AddAuthentication(options =>
         {
@@ -79,7 +81,8 @@ public static class AuthServiceExtension
 
             options.AddPolicy("EmployeePolicy", policy =>
             {
-                policy.RequireRole("Employee");
+                policy.RequireAuthenticatedUser()
+                      .RequireRole("Employee", "Admin");
             });
         });
     }

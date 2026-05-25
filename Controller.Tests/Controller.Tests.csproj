@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Companies.Services\Companies.Services.csproj" />
     <ProjectReference Include="..\Companies.Presentation\Companies.Presentation.csproj" />
   </ItemGroup>
 
