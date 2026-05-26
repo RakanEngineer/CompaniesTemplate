@@ -15,8 +15,9 @@ Reusable .NET 9 Clean Architecture Web API starter.
 - Global exception handling
 - Serilog structured logging
 - FluentValidation validation
-- Health checks
-- Docker and Docker Compose support
+- Health check endpoint
+- API routes versioned with `/api/v1`
+- Dockerfile and Docker Compose with SQL Server
 - Example `TemplateItem` CRUD flow
 
 ## First-Time Setup
@@ -44,18 +45,20 @@ dotnet build Companies.sln
 dotnet test Companies.sln
 ```
 
-## Health Checks
+## Local URLs
 
 ```text
-GET /health/live
-GET /health/ready
+https://localhost:7213/swagger
+https://localhost:7213/openapi/v1.json
+https://localhost:7213/health
+https://localhost:7213/api/v1/template-items
+https://localhost:7213/api/v1/auth
+https://localhost:7213/api/v1/token/refresh
 ```
-
-`/health/live` confirms the API process is running. `/health/ready` includes dependency checks, including the EF Core database context.
 
 ## Docker
 
-Set local secrets before starting the Docker stack:
+Set the required local secrets before starting the stack:
 
 ```powershell
 $env:MSSQL_SA_PASSWORD="replace-with-a-strong-local-password"
@@ -63,10 +66,21 @@ $env:JWT_SECRET_KEY="replace-with-a-very-long-development-secret"
 docker compose up --build
 ```
 
-The API listens on:
+The API container listens on:
 
 ```text
 http://localhost:8080
+```
+
+Docker URLs:
+
+```text
+http://localhost:8080/swagger
+http://localhost:8080/openapi/v1.json
+http://localhost:8080/health
+http://localhost:8080/api/v1/template-items
+http://localhost:8080/api/v1/auth
+http://localhost:8080/api/v1/token/refresh
 ```
 
 ## Adding Features

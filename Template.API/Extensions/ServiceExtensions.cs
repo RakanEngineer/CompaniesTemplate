@@ -67,12 +67,6 @@ public static class ServiceExtensions
         });
     }
 
-    public static void ConfigureHealthChecks(this IServiceCollection services)
-    {
-        services.AddHealthChecks()
-            .AddDbContextCheck<ApplicationDbContext>("database");
-    }
-
     public static void AddRepositories(this IServiceCollection services)
     {
         services.AddScoped<IUnitOfWork, UnitOfWork>();

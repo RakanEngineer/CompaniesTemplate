@@ -5,5 +5,3 @@
 **/App_Data/DataProtection-Keys
 **/*.user
 **/*.log
-Dockerfile
-docker-compose.yml

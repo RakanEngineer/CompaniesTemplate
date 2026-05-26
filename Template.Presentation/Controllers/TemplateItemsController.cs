@@ -8,7 +8,7 @@ using System.Text.Json;
 
 namespace Template.Presentation.Controllers;
 
-[Route("api/template-items")]
+[Route("api/v1/template-items")]
 [ApiController]
 public class TemplateItemsController : ControllerBase
 {

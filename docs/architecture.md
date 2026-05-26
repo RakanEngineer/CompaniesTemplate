@@ -35,7 +35,7 @@ Responsible for:
 - Authentication and authorization setup
 - Swagger/OpenAPI configuration
 - Serilog configuration
-- Health check endpoints
+- Health check endpoint
 - CORS configuration
 
 This layer should not contain business logic.
@@ -51,6 +51,8 @@ Responsible for:
 - Returning HTTP responses
 
 Controllers must stay thin.
+
+Public API routes are versioned with the `/api/v1` route prefix.
 
 ### Template.Services
 
@@ -175,28 +177,23 @@ https://localhost:7213/openapi/v1.json
 
 ## Health Checks
 
-The template exposes:
+Health checks should be available at:
 
 ```text
-/health/live
-/health/ready
+https://localhost:7213/health
 ```
 
-Liveness checks confirm the API process is running. Readiness checks include infrastructure dependencies such as EF Core.
+## Docker
+
+The API includes Docker support:
+
+- Dockerfile for `Template.API`
+- docker-compose.yml with SQL Server
+- Environment variables for connection strings and JWT secrets
 
 ## Logging
 
 The application uses Serilog for structured request and application logging.
-
-## Docker
-
-The template includes:
-
-- Dockerfile
-- docker-compose.yml
-- .dockerignore
-
-Docker configuration must use environment variables for secrets and connection strings.
 
 ## Testing
 

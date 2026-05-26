@@ -34,6 +34,7 @@ Controllers should:
 - Validate incoming models
 - Call services
 - Return HTTP responses
+- Use `/api/v1` route prefixes for public endpoints
 
 Controllers should not:
 
@@ -124,21 +125,20 @@ Rules:
 - Prefer message templates over interpolated strings
 - Do not log secrets, passwords, refresh tokens, or access tokens
 
-## Health Checks
-
-Rules:
-
-- Keep `/health/live` lightweight
-- Include database readiness in `/health/ready`
-- Add external dependency checks as the template is adapted
-
 ## Docker
 
 Rules:
 
-- Keep Docker configuration generic
-- Use environment variables for secrets and connection strings
+- Keep Docker configuration outside application layers
+- Provide secrets through environment variables
 - Do not commit real passwords, API keys, or production connection strings
+
+## Health Checks
+
+Rules:
+
+- Keep health endpoints lightweight
+- Do not expose sensitive dependency details from public health responses
 
 ## Error Handling
 
