@@ -103,6 +103,7 @@ Rules:
 - Use JWT authentication
 - Protect write endpoints with `[Authorize]`
 - Use roles/policies for admin operations
+- Keep reusable policy and role names in `Template.Shared.Authorization`
 - Never hardcode secrets
 - Store secrets in User Secrets or Environment Variables
 
@@ -111,9 +112,33 @@ Rules:
 Rules:
 
 - Validate DTOs before business logic
-- Prefer DataAnnotations for simple template validation
-- Use FluentValidation when feature validation grows beyond basic DTO checks
+- Prefer FluentValidation for request DTO validation
+- Keep reusable validators close to DTO contracts
 - Return meaningful validation messages
+
+## Logging
+
+Rules:
+
+- Use Serilog for structured logs
+- Prefer message templates over interpolated strings
+- Do not log secrets, passwords, refresh tokens, or access tokens
+
+## Health Checks
+
+Rules:
+
+- Keep `/health/live` lightweight
+- Include database readiness in `/health/ready`
+- Add external dependency checks as the template is adapted
+
+## Docker
+
+Rules:
+
+- Keep Docker configuration generic
+- Use environment variables for secrets and connection strings
+- Do not commit real passwords, API keys, or production connection strings
 
 ## Error Handling
 

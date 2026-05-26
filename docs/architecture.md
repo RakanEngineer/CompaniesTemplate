@@ -34,6 +34,8 @@ Responsible for:
 - Middleware configuration
 - Authentication and authorization setup
 - Swagger/OpenAPI configuration
+- Serilog configuration
+- Health check endpoints
 - CORS configuration
 
 This layer should not contain business logic.
@@ -134,12 +136,14 @@ The application uses:
 - ASP.NET Core Identity
 - JWT Bearer Authentication
 - Refresh Tokens
+- Role-based authorization policies
 
 Rules:
 
 - Protected endpoints must use `[Authorize]`
 - Admin operations should use roles or policies
 - JWT secrets must come from User Secrets or Environment Variables
+- Shared policy names live in `Template.Shared.Authorization`
 
 ## Database
 
@@ -168,6 +172,31 @@ OpenAPI JSON should be available at:
 ```text
 https://localhost:7213/openapi/v1.json
 ```
+
+## Health Checks
+
+The template exposes:
+
+```text
+/health/live
+/health/ready
+```
+
+Liveness checks confirm the API process is running. Readiness checks include infrastructure dependencies such as EF Core.
+
+## Logging
+
+The application uses Serilog for structured request and application logging.
+
+## Docker
+
+The template includes:
+
+- Dockerfile
+- docker-compose.yml
+- .dockerignore
+
+Docker configuration must use environment variables for secrets and connection strings.
 
 ## Testing
 

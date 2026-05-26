@@ -13,8 +13,10 @@ Reusable .NET 9 Clean Architecture Web API starter.
 - DTO-based API contracts
 - Swagger/OpenAPI
 - Global exception handling
-- Logging
-- DataAnnotations validation
+- Serilog structured logging
+- FluentValidation validation
+- Health checks
+- Docker and Docker Compose support
 - Example `TemplateItem` CRUD flow
 
 ## First-Time Setup
@@ -40,6 +42,31 @@ dotnet ef database update --project Template.Infrastructure --startup-project Te
 dotnet restore Companies.sln
 dotnet build Companies.sln
 dotnet test Companies.sln
+```
+
+## Health Checks
+
+```text
+GET /health/live
+GET /health/ready
+```
+
+`/health/live` confirms the API process is running. `/health/ready` includes dependency checks, including the EF Core database context.
+
+## Docker
+
+Set local secrets before starting the Docker stack:
+
+```powershell
+$env:MSSQL_SA_PASSWORD="replace-with-a-strong-local-password"
+$env:JWT_SECRET_KEY="replace-with-a-very-long-development-secret"
+docker compose up --build
+```
+
+The API listens on:
+
+```text
+http://localhost:8080
 ```
 
 ## Adding Features

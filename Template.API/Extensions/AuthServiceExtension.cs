@@ -2,6 +2,7 @@ using Domain.Models.Configurations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
+using Template.Shared.Authorization;
 using System.Security.Claims;
 using System.Text;
 
@@ -9,13 +10,6 @@ namespace Template.API.Extensions;
 
 public static class AuthServiceExtension
 {
-    //Important to have secretkey inside same key "JwtSettings" as used in appsettings.json for get both sections!!!!
-    //{
-    //     "password": "password",
-    //     "JwtSettings": {
-    //        "secretkey": "ThisMustBeRealltLong!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    //        }
-    //}
     public static void ConfigureAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
         var jwtSettings = configuration
@@ -45,7 +39,8 @@ public static class AuthServiceExtension
                    ValidateIssuerSigningKey = true,
                    ValidIssuer = jwtSettings.Issuer,
                    ValidAudience = jwtSettings.Audience,
-                   IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey))
+                   IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
+                   ClockSkew = TimeSpan.FromMinutes(1)
                };
            });
     }
@@ -58,7 +53,7 @@ public static class AuthServiceExtension
             opt.Password.RequireLowercase = false;
             opt.Password.RequireUppercase = false;
             opt.Password.RequireNonAlphanumeric = false;
-            opt.Password.RequiredLength = 3;
+            opt.Password.RequiredLength = 8;
 
             opt.User.RequireUniqueEmail = true;
         })
@@ -71,18 +66,26 @@ public static class AuthServiceExtension
     {
         services.AddAuthorization(options =>
         {
-            options.AddPolicy("CanEdit", policy =>
+            options.AddPolicy(AuthorizationPolicies.AdminOnly, policy =>
             {
-                policy.RequireRole("Admin")
+                policy.RequireRole(TemplateRoles.Admin)
                       .RequireAuthenticatedUser()
                       .RequireClaim(ClaimTypes.NameIdentifier)
                       .RequireClaim(ClaimTypes.Role);
             });
 
-            options.AddPolicy("AuthenticatedUser", policy =>
+            options.AddPolicy(AuthorizationPolicies.CanWrite, policy =>
+            {
+                policy.RequireRole(TemplateRoles.Admin)
+                      .RequireAuthenticatedUser()
+                      .RequireClaim(ClaimTypes.NameIdentifier)
+                      .RequireClaim(ClaimTypes.Role);
+            });
+
+            options.AddPolicy(AuthorizationPolicies.AuthenticatedUser, policy =>
             {
                 policy.RequireAuthenticatedUser()
-                      .RequireRole("User", "Admin");
+                      .RequireRole(TemplateRoles.User, TemplateRoles.Admin);
             });
         });
     }

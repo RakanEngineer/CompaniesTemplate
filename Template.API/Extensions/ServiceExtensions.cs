@@ -1,7 +1,11 @@
 using Template.Infrastructure.Repositories;
 using Template.Presentation;
+using Template.Shared.Validation;
 using Template.Services;
 using Domain.Contracts.Repositories;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Service.Contracts;
 
@@ -32,17 +36,17 @@ public static class ServiceExtensions
         services.AddControllers(opt =>
         {
             opt.ReturnHttpNotAcceptable = true;
-
-            //var policy = new AuthorizationPolicyBuilder()
-            //                   .RequireAuthenticatedUser()
-            //                   .Build();
-
-            //opt.Filters.Add(new AuthorizeFilter(policy));
-
         })
-                // .AddXmlDataContractSerializerFormatters()
                 .AddNewtonsoftJson()
                 .AddApplicationPart(typeof(AssemblyReference).Assembly);
+
+        services.Configure<ApiBehaviorOptions>(options =>
+        {
+            options.SuppressMapClientErrors = false;
+        });
+
+        services.AddFluentValidationAutoValidation();
+        services.AddValidatorsFromAssemblyContaining<UserRegistrationDtoValidator>();
     }
 
     public static void ConfigureSql(this IServiceCollection services, IConfiguration configuration)
@@ -61,6 +65,12 @@ public static class ServiceExtensions
                     errorNumbersToAdd: null);
             });
         });
+    }
+
+    public static void ConfigureHealthChecks(this IServiceCollection services)
+    {
+        services.AddHealthChecks()
+            .AddDbContextCheck<ApplicationDbContext>("database");
     }
 
     public static void AddRepositories(this IServiceCollection services)

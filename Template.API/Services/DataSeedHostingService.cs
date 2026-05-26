@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Template.Shared.Authorization;
 
 namespace Template.API.Services;
 
@@ -7,8 +8,6 @@ public class DataSeedHostingService : IHostedService
     private readonly IServiceProvider serviceProvider;
     private readonly IConfiguration configuration;
     private readonly ILogger<DataSeedHostingService> logger;
-    private const string UserRole = "User";
-    private const string AdminRole = "Admin";
 
     public DataSeedHostingService(IServiceProvider serviceProvider, IConfiguration configuration, ILogger<DataSeedHostingService> logger)
     {
@@ -34,7 +33,7 @@ public class DataSeedHostingService : IHostedService
 
         try
         {
-            await CreateRolesAsync(roleManager, [AdminRole, UserRole]);
+            await CreateRolesAsync(roleManager, [TemplateRoles.Admin, TemplateRoles.User]);
             logger.LogInformation("Template roles are ready.");
         }
         catch (Exception ex)

@@ -1,4 +1,5 @@
 using Template.Shared.DTOs.TemplateItems;
+using Template.Shared.Authorization;
 using Template.Shared.Request;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -33,7 +34,7 @@ public class TemplateItemsController : ControllerBase
         Ok(await serviceManager.TemplateItemService.GetItemAsync(id));
 
     [HttpPost]
-    [Authorize(Policy = "CanEdit")]
+    [Authorize(Policy = AuthorizationPolicies.CanWrite)]
     public async Task<ActionResult<TemplateItemDto>> CreateItem(TemplateItemCreateDto dto)
     {
         var createdDto = await serviceManager.TemplateItemService.CreateItemAsync(dto);
@@ -42,7 +43,7 @@ public class TemplateItemsController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = "CanEdit")]
+    [Authorize(Policy = AuthorizationPolicies.CanWrite)]
     public async Task<IActionResult> UpdateItem(Guid id, TemplateItemUpdateDto dto)
     {
         await serviceManager.TemplateItemService.UpdateItemAsync(id, dto);
@@ -51,7 +52,7 @@ public class TemplateItemsController : ControllerBase
     }
 
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = "CanEdit")]
+    [Authorize(Policy = AuthorizationPolicies.CanWrite)]
     public async Task<IActionResult> DeleteItem(Guid id)
     {
         await serviceManager.TemplateItemService.DeleteItemAsync(id);

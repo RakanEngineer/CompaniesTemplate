@@ -1,6 +1,9 @@
 using Template.API.Extensions;
 using Template.API.Services;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.DataProtection;
+using Serilog;
+using System.Text.Json;
 
 namespace Template.API
 {
@@ -10,9 +13,14 @@ namespace Template.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Logging.ClearProviders();
-            builder.Logging.AddConsole();
-            builder.Logging.AddDebug();
+            builder.Host.UseSerilog((context, services, configuration) =>
+            {
+                configuration
+                    .ReadFrom.Configuration(context.Configuration)
+                    .ReadFrom.Services(services)
+                    .Enrich.FromLogContext()
+                    .WriteTo.Console();
+            });
 
             builder.Services.AddDataProtection()
                 .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "DataProtection-Keys")))
@@ -30,6 +38,7 @@ namespace Template.API
             builder.Services.ConfigureAuthentication(builder.Configuration);
             builder.Services.ConfigureIdentity();
             builder.Services.ConfigureAuthorization();
+            builder.Services.ConfigureHealthChecks();
 
             builder.Services.AddHostedService<DataSeedHostingService>();
             builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MapperProfile>());
@@ -40,6 +49,7 @@ namespace Template.API
 
             // Configure the HTTP request pipeline.
             app.ConfigureExceptionHandler();
+            app.UseSerilogRequestLogging();
 
             if (app.Environment.IsDevelopment())
             {
@@ -65,6 +75,30 @@ namespace Template.API
 
             // app.UseDemoMiddleware();
             app.MapControllers();
+            app.MapHealthChecks("/health/live", new HealthCheckOptions
+            {
+                Predicate = _ => false
+            });
+            app.MapHealthChecks("/health/ready", new HealthCheckOptions
+            {
+                ResponseWriter = async (context, report) =>
+                {
+                    context.Response.ContentType = "application/json";
+
+                    var payload = new
+                    {
+                        status = report.Status.ToString(),
+                        checks = report.Entries.Select(entry => new
+                        {
+                            name = entry.Key,
+                            status = entry.Value.Status.ToString(),
+                            description = entry.Value.Description
+                        })
+                    };
+
+                    await context.Response.WriteAsync(JsonSerializer.Serialize(payload));
+                }
+            });
 
             app.Run();
         }
