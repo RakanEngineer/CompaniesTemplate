@@ -363,4 +363,4 @@ MigrationBackup/
 FodyWeavers.xsd
 
 # Local ASP.NET Core Data Protection keys
-Companies.API/App_Data/DataProtection-Keys/
+Template.API/App_Data/DataProtection-Keys/

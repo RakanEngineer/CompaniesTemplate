@@ -10,25 +10,21 @@
 - Use async/await for I/O operations
 - Prefer dependency injection over manual object creation
 
----
-
 ## Naming
 
 Use clear and consistent names.
 
 Examples:
 
-- CompanyDto
-- CompanyForCreationDto
-- CompanyForUpdateDto
-- ICompanyService
-- CompanyService
-- ICompanyRepository
-- CompanyRepository
+- TemplateItemDto
+- TemplateItemCreateDto
+- TemplateItemUpdateDto
+- ITemplateItemService
+- TemplateItemService
+- ITemplateItemRepository
+- TemplateItemRepository
 
 Avoid unclear abbreviations.
-
----
 
 ## Controllers
 
@@ -45,8 +41,6 @@ Controllers should not:
 - Contain business logic
 - Execute database queries
 - Return EF entities directly
-
----
 
 ## Services
 
@@ -66,8 +60,6 @@ Services should not:
 - Access HttpContext directly
 - Return HTTP-specific responses
 
----
-
 ## Repositories
 
 Repositories handle database access only.
@@ -85,8 +77,6 @@ Repositories should not:
 - Return DTOs
 - Access controllers
 
----
-
 ## DTOs
 
 Rules:
@@ -94,9 +84,7 @@ Rules:
 - Use DTOs for API input/output
 - Never expose internal entities directly
 - Never expose password hashes or refresh tokens
-- Keep DTOs inside Companies.Shared
-
----
+- Keep DTOs inside Template.Shared
 
 ## Entity Framework Core
 
@@ -108,29 +96,24 @@ Rules:
 - Use EnableRetryOnFailure for SQL Server
 - Save changes through UnitOfWork
 
----
-
 ## Authentication and Authorization
 
 Rules:
 
 - Use JWT authentication
-- Protect write endpoints with [Authorize]
+- Protect write endpoints with `[Authorize]`
 - Use roles/policies for admin operations
 - Never hardcode secrets
 - Store secrets in User Secrets or Environment Variables
-
----
 
 ## Validation
 
 Rules:
 
 - Validate DTOs before business logic
-- Prefer FluentValidation
+- Prefer DataAnnotations for simple template validation
+- Use FluentValidation when feature validation grows beyond basic DTO checks
 - Return meaningful validation messages
-
----
 
 ## Error Handling
 
@@ -139,18 +122,6 @@ Rules:
 - Use global exception handling
 - Throw meaningful exceptions
 - Return proper HTTP status codes
-
-Examples:
-
-- 200 OK
-- 201 Created
-- 400 BadRequest
-- 401 Unauthorized
-- 403 Forbidden
-- 404 NotFound
-- 500 InternalServerError
-
----
 
 ## Testing
 
@@ -171,8 +142,6 @@ Tests should cover:
 - Validation
 - Error scenarios
 
----
-
 ## Security
 
 Never commit:
@@ -186,8 +155,6 @@ Use:
 
 - User Secrets for development
 - Environment Variables for production
-
----
 
 ## Git Rules
 
@@ -205,6 +172,6 @@ Examples:
 ```text
 Add Swagger UI
 Fix JWT validation
-Protect company endpoints
-Add FluentValidation
+Protect template item endpoints
+Add validation rules
 ```

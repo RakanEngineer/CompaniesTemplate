@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
@@ -11,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Companis.Shared\Companis.Shared.csproj" />
+    <ProjectReference Include="..\Template.Shared\Template.Shared.csproj" />
   </ItemGroup>
 
 </Project>

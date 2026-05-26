@@ -1,5 +1,5 @@
-﻿using AutoMapper;
-using Companies.Infractructure.Data;
+using AutoMapper;
+using Template.Infrastructure.Data;
 using Microsoft.Extensions.Logging;
 
 namespace Controller.Tests.Helpers;

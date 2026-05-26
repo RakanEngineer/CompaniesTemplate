@@ -1,25 +1,25 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.3.11512.155
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Companies.API", "Companies.API\Companies.API.csproj", "{6D6CF661-2893-470C-B664-7B924EC0D877}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Template.API", "Template.API\Template.API.csproj", "{6D6CF661-2893-470C-B664-7B924EC0D877}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Companis.Shared", "Companis.Shared\Companis.Shared.csproj", "{D90A5875-70BB-4F24-BD10-8AE475D40792}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Template.Shared", "Template.Shared\Template.Shared.csproj", "{D90A5875-70BB-4F24-BD10-8AE475D40792}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain.Models", "Domain.Models\Domain.Models.csproj", "{37686FA2-E778-4F5F-9A7F-398327EAFB61}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Companies.Infractructure", "Companies.Infractructure\Companies.Infractructure.csproj", "{B095FB97-18E5-447A-80AB-2F4164CD2A36}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Template.Infrastructure", "Template.Infrastructure\Template.Infrastructure.csproj", "{B095FB97-18E5-447A-80AB-2F4164CD2A36}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain.Contracts", "Domain.Contracts\Domain.Contracts.csproj", "{AF13264F-288F-401C-BB29-E14658DB93B3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Companies.Services", "Companies.Services\Companies.Services.csproj", "{F6CD360A-660D-46C8-8C5E-24F053795494}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Template.Services", "Template.Services\Template.Services.csproj", "{F6CD360A-660D-46C8-8C5E-24F053795494}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Service.Contracts", "Service.Contracts\Service.Contracts.csproj", "{67354E87-2EFF-4266-9C6B-F2D603B00806}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Companies.Presentation", "Companies.Presentation\Companies.Presentation.csproj", "{FFA5136D-50E3-4638-9BFE-96F066AEFF6C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Template.Presentation", "Template.Presentation\Template.Presentation.csproj", "{FFA5136D-50E3-4638-9BFE-96F066AEFF6C}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{6A65434E-0B26-476D-A0D8-87C6B3AC44C2}"
 EndProject

@@ -1,4 +1,4 @@
-﻿using Companis.Shared.DTOs.AuthDtos;
+using Template.Shared.DTOs.AuthDtos;
 using Microsoft.AspNetCore.Identity;
 
 namespace Service.Contracts;

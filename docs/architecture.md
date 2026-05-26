@@ -2,34 +2,30 @@
 
 ## Overview
 
-This is a .NET 9 Clean Architecture Web API project.
+This is a .NET 9 Clean Architecture Web API starter template.
 
-The system follows a layered architecture to keep the code maintainable, scalable, and testable.
-
----
+The template keeps the application layers separated so future systems can add domain features without coupling controllers, services, and data access.
 
 ## Solution Structure
 
 ```text
 src/
-├── Companies.API
-├── Companies.Presentation
-├── Companies.Services
-├── Companies.Infrastructure
+├── Template.API
+├── Template.Presentation
+├── Template.Services
+├── Template.Infrastructure
 ├── Domain.Models
 ├── Domain.Contracts
 ├── Service.Contracts
-└── Companies.Shared
+└── Template.Shared
 
 tests/
 └── Controller.Tests
 ```
 
----
-
 ## Layer Responsibilities
 
-### Companies.API
+### Template.API
 
 Responsible for:
 
@@ -42,9 +38,7 @@ Responsible for:
 
 This layer should not contain business logic.
 
----
-
-### Companies.Presentation
+### Template.Presentation
 
 Contains API controllers.
 
@@ -56,15 +50,7 @@ Responsible for:
 
 Controllers must stay thin.
 
-Controllers should not:
-
-- Access DbContext directly
-- Contain business logic
-- Execute database queries
-
----
-
-### Companies.Services
+### Template.Services
 
 Contains business logic.
 
@@ -76,9 +62,7 @@ Responsible for:
 - DTO mapping
 - Domain exception handling
 
----
-
-### Companies.Infrastructure
+### Template.Infrastructure
 
 Contains data access implementation.
 
@@ -92,21 +76,15 @@ Responsible for:
 
 Only this layer should directly use EF Core.
 
----
-
 ### Domain.Models
 
 Contains domain entities and domain-related models.
 
 Examples:
 
-- Company
+- TemplateItem
 - ApplicationUser
 - Domain exceptions
-
-This layer should not depend on Infrastructure.
-
----
 
 ### Domain.Contracts
 
@@ -114,11 +92,8 @@ Contains repository abstractions.
 
 Examples:
 
-- ICompanyRepository
-- IEmployeeRepository
+- ITemplateItemRepository
 - IUnitOfWork
-
----
 
 ### Service.Contracts
 
@@ -127,25 +102,14 @@ Contains service abstractions.
 Examples:
 
 - IServiceManager
-- ICompanyService
-- IEmployeeService
+- ITemplateItemService
 - IAuthService
 
----
-
-### Companies.Shared
+### Template.Shared
 
 Contains DTOs and shared request/response models.
 
-Examples:
-
-- CompanyDto
-- Authentication DTOs
-- Pagination models
-
 API clients should use DTOs instead of EF entities.
-
----
 
 ## Request Flow
 
@@ -163,8 +127,6 @@ DbContext
 SQL Server
 ```
 
----
-
 ## Authentication
 
 The application uses:
@@ -175,11 +137,9 @@ The application uses:
 
 Rules:
 
-- Protected endpoints must use [Authorize]
+- Protected endpoints must use `[Authorize]`
 - Admin operations should use roles or policies
 - JWT secrets must come from User Secrets or Environment Variables
-
----
 
 ## Database
 
@@ -195,8 +155,6 @@ Rules:
 - Keep EF configurations inside Infrastructure
 - Use EnableRetryOnFailure for SQL Server resilience
 
----
-
 ## API Documentation
 
 Swagger UI should be available at:
@@ -210,8 +168,6 @@ OpenAPI JSON should be available at:
 ```text
 https://localhost:7213/openapi/v1.json
 ```
-
----
 
 ## Testing
 

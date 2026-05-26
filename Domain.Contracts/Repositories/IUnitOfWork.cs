@@ -1,9 +1,8 @@
-﻿namespace Domain.Contracts.Repositories;
+namespace Domain.Contracts.Repositories;
 
 public interface IUnitOfWork
 {
-    ICompanyRepository CompanyRepository { get; }
-    IEmployeeRepository EmployeeRepository { get; }
+    ITemplateItemRepository TemplateItemRepository { get; }
 
     Task CompleteAsync();
 }
