@@ -4,12 +4,14 @@ using MedicalClinic.ManagementSystem.Shared.Authorization;
 using MedicalClinic.ManagementSystem.Shared.DTOs.Patients;
 using MedicalClinic.ManagementSystem.Shared.Request;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MedicalClinic.ManagementSystem.Presentation.Controllers;
 
 [Route("api/v1/patients")]
 [ApiController]
+[Produces("application/json")]
 public class PatientsController : ControllerBase
 {
     private readonly IServiceManager serviceManager;
@@ -20,6 +22,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<PatientDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<PatientDto>>> GetPatients([FromQuery] PatientRequestParams requestParams)
     {
         var pagedResult = await serviceManager.PatientService.GetPatientsAsync(requestParams);
@@ -28,11 +31,15 @@ public class PatientsController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [ProducesResponseType(typeof(PatientDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<PatientDto>> GetPatient(Guid id) =>
         Ok(await serviceManager.PatientService.GetPatientAsync(id));
 
     [HttpPost]
     [Authorize(Policy = AuthorizationPolicies.CanWrite)]
+    [ProducesResponseType(typeof(PatientDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<PatientDto>> CreatePatient(PatientCreateDto dto)
     {
         var createdDto = await serviceManager.PatientService.CreatePatientAsync(dto);
@@ -41,6 +48,9 @@ public class PatientsController : ControllerBase
 
     [HttpPut("{id:guid}")]
     [Authorize(Policy = AuthorizationPolicies.CanWrite)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> UpdatePatient(Guid id, PatientUpdateDto dto)
     {
         await serviceManager.PatientService.UpdatePatientAsync(id, dto);
@@ -49,6 +59,8 @@ public class PatientsController : ControllerBase
 
     [HttpDelete("{id:guid}")]
     [Authorize(Policy = AuthorizationPolicies.CanWrite)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeletePatient(Guid id)
     {
         await serviceManager.PatientService.DeletePatientAsync(id);

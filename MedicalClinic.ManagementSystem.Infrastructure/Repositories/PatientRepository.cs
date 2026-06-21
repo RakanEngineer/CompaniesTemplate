@@ -17,6 +17,21 @@ public class PatientRepository : RepositoryBase<Patient>, IPatientRepository
     {
         IQueryable<Patient> patients = FindAll(trackChanges).OrderBy(patient => patient.LastName).ThenBy(patient => patient.FirstName);
 
+        if (!string.IsNullOrWhiteSpace(requestParams.Name))
+        {
+            string name = requestParams.Name.Trim();
+            patients = patients.Where(patient =>
+                patient.FirstName.Contains(name) ||
+                patient.LastName.Contains(name) ||
+                (patient.FirstName + " " + patient.LastName).Contains(name));
+        }
+
+        if (!string.IsNullOrWhiteSpace(requestParams.PhoneNumber))
+        {
+            string phoneNumber = requestParams.PhoneNumber.Trim();
+            patients = patients.Where(patient => patient.PhoneNumber.Contains(phoneNumber));
+        }
+
         if (!string.IsNullOrWhiteSpace(requestParams.SearchTerm))
         {
             string searchTerm = requestParams.SearchTerm.Trim();

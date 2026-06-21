@@ -34,6 +34,8 @@ public class AppointmentService : IAppointmentService
 
     public async Task<AppointmentDto> CreateAppointmentAsync(AppointmentCreateDto dto)
     {
+        await EnsureDoctorIsAvailableAsync(dto.DoctorId, dto.AppointmentDate);
+
         var appointment = mapper.Map<Appointment>(dto);
         unitOfWork.AppointmentRepository.Create(appointment);
         await unitOfWork.CompleteAsync();
@@ -45,7 +47,19 @@ public class AppointmentService : IAppointmentService
         if (id != dto.Id) throw new EntityIdMismatchException(nameof(Appointment), id, dto.Id);
         var appointment = await unitOfWork.AppointmentRepository.GetAppointmentAsync(id, trackChanges: true);
         if (appointment is null) throw new EntityNotFoundException(nameof(Appointment), id);
+
+        await EnsureDoctorIsAvailableAsync(dto.DoctorId, dto.AppointmentDate, id);
+
         mapper.Map(dto, appointment);
+        await unitOfWork.CompleteAsync();
+    }
+
+    public async Task CancelAppointmentAsync(Guid id)
+    {
+        var appointment = await unitOfWork.AppointmentRepository.GetAppointmentAsync(id, trackChanges: true);
+        if (appointment is null) throw new EntityNotFoundException(nameof(Appointment), id);
+
+        appointment.Status = "Cancelled";
         await unitOfWork.CompleteAsync();
     }
 
@@ -55,5 +69,11 @@ public class AppointmentService : IAppointmentService
         if (appointment is null) throw new EntityNotFoundException(nameof(Appointment), id);
         unitOfWork.AppointmentRepository.Delete(appointment);
         await unitOfWork.CompleteAsync();
+    }
+
+    private async Task EnsureDoctorIsAvailableAsync(Guid doctorId, DateTime appointmentDate, Guid? excludedAppointmentId = null)
+    {
+        bool hasOverlap = await unitOfWork.AppointmentRepository.HasOverlappingAppointmentAsync(doctorId, appointmentDate, excludedAppointmentId);
+        if (hasOverlap) throw new AppointmentOverlapException(doctorId, appointmentDate);
     }
 }

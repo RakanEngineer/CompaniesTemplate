@@ -9,5 +9,6 @@ public interface IAppointmentService
     Task<AppointmentDto> GetAppointmentAsync(Guid id, bool trackChanges = false);
     Task<AppointmentDto> CreateAppointmentAsync(AppointmentCreateDto dto);
     Task UpdateAppointmentAsync(Guid id, AppointmentUpdateDto dto);
+    Task CancelAppointmentAsync(Guid id);
     Task DeleteAppointmentAsync(Guid id);
 }
