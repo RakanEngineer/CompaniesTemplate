@@ -1,98 +1,63 @@
-# Backend Template
+# Medical Clinic Management System
 
-Reusable .NET 9 Clean Architecture Web API starter.
+Clean Architecture ASP.NET Core API for managing patients, doctors, appointments, and medical records.
 
-## Included
+## Includes
 
-- Clean Architecture project split
-- ASP.NET Core Identity
-- JWT authentication and refresh tokens
-- Role-based authorization
-- EF Core SQL Server setup
-- Repository and Unit of Work patterns
-- DTO-based API contracts
+- Clean Architecture projects and dependency direction
+- JWT authentication and role-based authorization
 - Swagger/OpenAPI
-- Global exception handling
-- Serilog structured logging
-- FluentValidation validation
-- Health check endpoint
-- API routes versioned with `/api/v1`
-- Dockerfile and Docker Compose with SQL Server
-- Example `TemplateItem` CRUD flow
+- FluentValidation
+- Serilog request logging
+- Health checks
+- SQL Server support
+- Dockerfile and Docker Compose
 
-## First-Time Setup
+## API Modules
 
-Set the JWT secret outside source control:
+- `Patient`
+- `Doctor`
+- `Appointment`
+- `MedicalRecord`
 
-```powershell
-dotnet user-secrets set "JwtSettings:SecretKey" "replace-with-a-very-long-development-secret" --project Template.API
-```
-
-Update the database connection string in `Template.API/appsettings.json` or provide it through environment variables.
-
-Create and apply an initial migration when starting a real system:
+## Local Run
 
 ```powershell
-dotnet ef migrations add InitialCreate --project Template.Infrastructure --startup-project Template.API
-dotnet ef database update --project Template.Infrastructure --startup-project Template.API
+dotnet restore MedicalClinic.ManagementSystem.sln
+dotnet run --project MedicalClinic.ManagementSystem.Api/MedicalClinic.ManagementSystem.Api.csproj
 ```
 
-## Development Checks
-
-```powershell
-dotnet restore Companies.sln
-dotnet build Companies.sln
-dotnet test Companies.sln
-```
-
-## Local URLs
+Useful endpoints:
 
 ```text
 https://localhost:7213/swagger
-https://localhost:7213/openapi/v1.json
-https://localhost:7213/health
-https://localhost:7213/api/v1/template-items
+https://localhost:7213/health/ready
+https://localhost:7213/api/v1/patients
+https://localhost:7213/api/v1/doctors
+https://localhost:7213/api/v1/appointments
+https://localhost:7213/api/v1/medical-records
 https://localhost:7213/api/v1/auth
-https://localhost:7213/api/v1/token/refresh
 ```
 
 ## Docker
 
-Set the required local secrets before starting the stack:
+Create a local `.env` file with strong values:
+
+```text
+MSSQL_SA_PASSWORD=Your_strong_password_123!
+JWT_SECRET_KEY=your-very-long-development-secret-key
+```
+
+Then run:
 
 ```powershell
-$env:MSSQL_SA_PASSWORD="replace-with-a-strong-local-password"
-$env:JWT_SECRET_KEY="replace-with-a-very-long-development-secret"
 docker compose up --build
 ```
 
-The API container listens on:
-
-```text
-http://localhost:8080
-```
-
-Docker URLs:
+Container endpoints:
 
 ```text
 http://localhost:8080/swagger
-http://localhost:8080/openapi/v1.json
-http://localhost:8080/health
-http://localhost:8080/api/v1/template-items
-http://localhost:8080/api/v1/auth
-http://localhost:8080/api/v1/token/refresh
+http://localhost:8080/health/ready
+http://localhost:8080/api/v1/patients
 ```
-
-## Adding Features
-
-Use the existing `TemplateItem` flow as the pattern:
-
-- Entity in `Domain.Models`
-- Repository contract in `Domain.Contracts`
-- Repository implementation in `Template.Infrastructure`
-- DTOs in `Template.Shared`
-- Service contract in `Service.Contracts`
-- Service implementation in `Template.Services`
-- Thin controller in `Template.Presentation`
-
-Do not expose EF entities directly from controllers.

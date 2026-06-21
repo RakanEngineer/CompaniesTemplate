@@ -7,23 +7,23 @@ ENV ASPNETCORE_URLS=http://+:8080
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 
-COPY ["Companies.sln", "./"]
-COPY ["Template.API/Template.API.csproj", "Template.API/"]
-COPY ["Template.Infrastructure/Template.Infrastructure.csproj", "Template.Infrastructure/"]
-COPY ["Template.Presentation/Template.Presentation.csproj", "Template.Presentation/"]
-COPY ["Template.Services/Template.Services.csproj", "Template.Services/"]
-COPY ["Template.Shared/Template.Shared.csproj", "Template.Shared/"]
-COPY ["Domain.Contracts/Domain.Contracts.csproj", "Domain.Contracts/"]
-COPY ["Domain.Models/Domain.Models.csproj", "Domain.Models/"]
-COPY ["Service.Contracts/Service.Contracts.csproj", "Service.Contracts/"]
-COPY ["Controller.Tests/Controller.Tests.csproj", "Controller.Tests/"]
+COPY ["MedicalClinic.ManagementSystem.sln", "./"]
+COPY ["MedicalClinic.ManagementSystem.Api/MedicalClinic.ManagementSystem.Api.csproj", "MedicalClinic.ManagementSystem.Api/"]
+COPY ["MedicalClinic.ManagementSystem.Infrastructure/MedicalClinic.ManagementSystem.Infrastructure.csproj", "MedicalClinic.ManagementSystem.Infrastructure/"]
+COPY ["MedicalClinic.ManagementSystem.Presentation/MedicalClinic.ManagementSystem.Presentation.csproj", "MedicalClinic.ManagementSystem.Presentation/"]
+COPY ["MedicalClinic.ManagementSystem.Services/MedicalClinic.ManagementSystem.Services.csproj", "MedicalClinic.ManagementSystem.Services/"]
+COPY ["MedicalClinic.ManagementSystem.Shared/MedicalClinic.ManagementSystem.Shared.csproj", "MedicalClinic.ManagementSystem.Shared/"]
+COPY ["MedicalClinic.ManagementSystem.Domain.Contracts/MedicalClinic.ManagementSystem.Domain.Contracts.csproj", "MedicalClinic.ManagementSystem.Domain.Contracts/"]
+COPY ["MedicalClinic.ManagementSystem.Domain.Models/MedicalClinic.ManagementSystem.Domain.Models.csproj", "MedicalClinic.ManagementSystem.Domain.Models/"]
+COPY ["MedicalClinic.ManagementSystem.Service.Contracts/MedicalClinic.ManagementSystem.Service.Contracts.csproj", "MedicalClinic.ManagementSystem.Service.Contracts/"]
+COPY ["MedicalClinic.ManagementSystem.Tests/MedicalClinic.ManagementSystem.Tests.csproj", "MedicalClinic.ManagementSystem.Tests/"]
 
-RUN dotnet restore "Companies.sln"
+RUN dotnet restore "MedicalClinic.ManagementSystem.sln"
 
 COPY . .
-RUN dotnet publish "Template.API/Template.API.csproj" -c Release -o /app/publish --no-restore
+RUN dotnet publish "MedicalClinic.ManagementSystem.Api/MedicalClinic.ManagementSystem.Api.csproj" -c Release -o /app/publish --no-restore
 
 FROM base AS final
 WORKDIR /app
 COPY --from=build /app/publish .
-ENTRYPOINT ["dotnet", "Template.API.dll"]
+ENTRYPOINT ["dotnet", "MedicalClinic.ManagementSystem.Api.dll"]

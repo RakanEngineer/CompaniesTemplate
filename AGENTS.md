@@ -16,11 +16,13 @@ Important rules:
 - Protect write endpoints with [Authorize]
 - Use async/await
 - Do not expose EF Core entities directly
+- Keep the medical clinic domain explicit
+- Use `Patient`, `Doctor`, `Appointment`, and `MedicalRecord` as the core modules
 
 Before finishing work always run:
 
 ```powershell
-dotnet restore Companies.sln
-dotnet build Companies.sln
-dotnet test Companies.sln
+dotnet restore MedicalClinic.ManagementSystem.sln
+dotnet build MedicalClinic.ManagementSystem.sln
+dotnet test MedicalClinic.ManagementSystem.sln
 ```

@@ -16,15 +16,15 @@ Use clear and consistent names.
 
 Examples:
 
-- TemplateItemDto
-- TemplateItemCreateDto
-- TemplateItemUpdateDto
-- ITemplateItemService
-- TemplateItemService
-- ITemplateItemRepository
-- TemplateItemRepository
+- PatientDto
+- PatientCreateDto
+- PatientUpdateDto
+- IPatientService
+- PatientService
+- IPatientRepository
+- PatientRepository
 
-Avoid unclear abbreviations.
+When adapting this template for a real system, rename the solution and projects consistently before adding feature work.
 
 ## Controllers
 
@@ -85,7 +85,7 @@ Rules:
 - Use DTOs for API input/output
 - Never expose internal entities directly
 - Never expose password hashes or refresh tokens
-- Keep DTOs inside Template.Shared
+- Keep DTOs inside MedicalClinic.ManagementSystem.Shared
 
 ## Entity Framework Core
 
@@ -93,18 +93,19 @@ Rules:
 
 - Use migrations for schema changes
 - Keep configurations inside Infrastructure
+- Keep EF Core query execution helpers inside Infrastructure or Services, not Shared
 - Use AsNoTracking for read-only queries
 - Use EnableRetryOnFailure for SQL Server
 - Save changes through UnitOfWork
 
-## Authentication and Authorization
+## Authentication And Authorization
 
 Rules:
 
 - Use JWT authentication
 - Protect write endpoints with `[Authorize]`
 - Use roles/policies for admin operations
-- Keep reusable policy and role names in `Template.Shared.Authorization`
+- Keep reusable policy and role names in `MedicalClinic.ManagementSystem.Shared.Authorization`
 - Never hardcode secrets
 - Store secrets in User Secrets or Environment Variables
 
@@ -125,21 +126,6 @@ Rules:
 - Prefer message templates over interpolated strings
 - Do not log secrets, passwords, refresh tokens, or access tokens
 
-## Docker
-
-Rules:
-
-- Keep Docker configuration outside application layers
-- Provide secrets through environment variables
-- Do not commit real passwords, API keys, or production connection strings
-
-## Health Checks
-
-Rules:
-
-- Keep health endpoints lightweight
-- Do not expose sensitive dependency details from public health responses
-
 ## Error Handling
 
 Rules:
@@ -148,14 +134,30 @@ Rules:
 - Throw meaningful exceptions
 - Return proper HTTP status codes
 
+## Docker
+
+Rules:
+
+- Keep Docker configuration outside application layers
+- Provide secrets through environment variables
+- Do not commit real passwords, API keys, or production connection strings
+
+## CORS
+
+Rules:
+
+- Configure allowed origins through `Cors:AllowedOrigins`
+- Do not use `AllowAnyOrigin` in production code
+- Expose only headers required by clients, such as `X-Pagination`
+
 ## Testing
 
 Before finishing work run:
 
 ```powershell
-dotnet restore Companies.sln
-dotnet build Companies.sln
-dotnet test Companies.sln
+dotnet restore MedicalClinic.ManagementSystem.sln
+dotnet build MedicalClinic.ManagementSystem.sln
+dotnet test MedicalClinic.ManagementSystem.sln
 ```
 
 Tests should cover:
@@ -166,37 +168,3 @@ Tests should cover:
 - Authorization
 - Validation
 - Error scenarios
-
-## Security
-
-Never commit:
-
-- JWT secrets
-- Passwords
-- API keys
-- Production connection strings
-
-Use:
-
-- User Secrets for development
-- Environment Variables for production
-
-## Git Rules
-
-Before commit run:
-
-```powershell
-dotnet build Companies.sln
-dotnet test Companies.sln
-```
-
-Use clear commit messages.
-
-Examples:
-
-```text
-Add Swagger UI
-Fix JWT validation
-Protect template item endpoints
-Add validation rules
-```
